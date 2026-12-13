@@ -1,0 +1,101 @@
+<!DOCTYPE html><html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise ❤️</title><style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle, #65152f, #21000c, #100006);
+    color: #f8d58a;
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.sparkle {
+    position: absolute;
+    color: gold;
+    animation: sparkle 3s infinite;
+}
+
+@keyframes sparkle {
+    0%,100% { opacity: 0.2; transform: scale(0.5); }
+    50% { opacity: 1; transform: scale(1.5); }
+}
+
+.container {
+    padding: 25px;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 38px;
+    text-shadow: 0 0 15px gold;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 18px;
+    margin-bottom: 35px;
+    color: #ffe6d0;
+}
+
+button {
+    background: linear-gradient(45deg, #d4a64e, #fff0b3);
+    border: 2px solid #ffe4a0;
+    padding: 16px 30px;
+    border-radius: 40px;
+    font-size: 16px;
+    color: #500c20;
+    cursor: pointer;
+    box-shadow: 0 0 25px gold;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+</style></head><body><div class="container">
+    <h1>✨ A Little Magic Awaits ✨</h1><p>
+    Someone incredibly special deserves<br>
+    something extraordinary today...
+</p>
+
+<button onclick="surprise()">
+    OPEN YOUR SURPRISE ❤️
+</button>
+
+</div><script>
+
+function surprise() {
+    document.querySelector("h1").innerHTML =
+    "HAPPY BIRTHDAY, BEAUTIFUL! ❤️";
+
+    document.querySelector("p").innerHTML =
+    "Today, the world celebrates YOU. ✨";
+
+    document.querySelector("button").innerHTML =
+    "THE MAGIC IS JUST BEGINNING 🌹";
+}
+
+for(let i = 0; i < 45; i++) {
+    let star = document.createElement("div");
+    star.className = "sparkle";
+    star.innerHTML = "✦";
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.fontSize = Math.random() * 20 + 8 + "px";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    document.body.appendChild(star);
+}
+
+</script></body>
+</html>
