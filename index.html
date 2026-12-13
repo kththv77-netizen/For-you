@@ -1,7 +1,7 @@
 <!DOCTYPE html><html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Surprise ❤️</title><style>
+<title>A Royal Birthday Surprise</title><style>
 * {
     margin: 0;
     padding: 0;
@@ -9,92 +9,165 @@
 }
 
 body {
-    background: radial-gradient(circle, #65152f, #21000c, #100006);
-    color: #f8d58a;
-    font-family: Georgia, serif;
     min-height: 100vh;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    background: radial-gradient(circle at center, #741b37, #390719, #160008);
+    color: #ffe3a0;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
     text-align: center;
 }
 
-.sparkle {
-    position: absolute;
-    color: gold;
-    animation: sparkle 3s infinite;
-}
-
-@keyframes sparkle {
-    0%,100% { opacity: 0.2; transform: scale(0.5); }
-    50% { opacity: 1; transform: scale(1.5); }
-}
-
 .container {
-    padding: 25px;
+    position: relative;
     z-index: 2;
+    padding: 100px 20px 50px;
 }
 
 h1 {
     font-size: 38px;
-    text-shadow: 0 0 15px gold;
-    margin-bottom: 20px;
+    color: #ffdfa0;
+    text-shadow: 0 0 15px gold, 0 0 35px #ffb52e;
+    animation: glow 2s infinite alternate;
 }
 
-p {
+@keyframes glow {
+    from { text-shadow: 0 0 10px gold; }
+    to { text-shadow: 0 0 30px gold, 0 0 50px #ffcc70; }
+}
+
+.subtitle {
+    margin: 25px auto;
     font-size: 18px;
-    margin-bottom: 35px;
-    color: #ffe6d0;
+    line-height: 1.8;
+    color: #ffe6e6;
 }
 
 button {
-    background: linear-gradient(45deg, #d4a64e, #fff0b3);
-    border: 2px solid #ffe4a0;
+    background: linear-gradient(45deg, #b88636, #ffe7a3, #b88636);
+    border: 2px solid #fff0b5;
     padding: 16px 30px;
     border-radius: 40px;
+    color: #570d24;
     font-size: 16px;
-    color: #500c20;
-    cursor: pointer;
+    font-weight: bold;
     box-shadow: 0 0 25px gold;
+    margin-top: 20px;
 }
 
-button:active {
-    transform: scale(0.95);
+#surprise {
+    display: none;
+    margin-top: 40px;
+    font-size: 25px;
+    line-height: 1.8;
+    animation: appear 2s;
 }
 
-</style></head><body><div class="container">
-    <h1>✨ A Little Magic Awaits ✨</h1><p>
-    Someone incredibly special deserves<br>
-    something extraordinary today...
-</p>
-
-<button onclick="surprise()">
-    OPEN YOUR SURPRISE ❤️
-</button>
-
-</div><script>
-
-function surprise() {
-    document.querySelector("h1").innerHTML =
-    "HAPPY BIRTHDAY, BEAUTIFUL! ❤️";
-
-    document.querySelector("p").innerHTML =
-    "Today, the world celebrates YOU. ✨";
-
-    document.querySelector("button").innerHTML =
-    "THE MAGIC IS JUST BEGINNING 🌹";
+@keyframes appear {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-for(let i = 0; i < 45; i++) {
-    let star = document.createElement("div");
-    star.className = "sparkle";
-    star.innerHTML = "✦";
-    star.style.left = Math.random() * 100 + "vw";
-    star.style.top = Math.random() * 100 + "vh";
-    star.style.fontSize = Math.random() * 20 + 8 + "px";
-    star.style.animationDelay = Math.random() * 3 + "s";
-    document.body.appendChild(star);
+.sparkle, .petal, .butterfly {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.sparkle {
+    color: gold;
+    animation: twinkle 3s infinite;
+}
+
+@keyframes twinkle {
+    0%,100% { opacity: 0.1; transform: scale(.5); }
+    50% { opacity: 1; transform: scale(1.5); }
+}
+
+.petal {
+    top: -30px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+
+.butterfly {
+    font-size: 25px;
+    animation: fly 12s linear infinite;
+}
+
+@keyframes fly {
+    0% { left: -10%; top: 20%; }
+    50% { left: 50%; top: 50%; }
+    100% { left: 110%; top: 20%; }
+}
+
+.roses {
+    font-size: 40px;
+    margin-top: 35px;
+    animation: bloom 3s infinite alternate;
+}
+
+@keyframes bloom {
+    from { transform: scale(.7); }
+    to { transform: scale(1.15); }
+}
+</style></head><body><div class="container"><h1>✨ A Little Magic Awaits ✨</h1><div class="subtitle">
+Someone incredibly special deserves<br>
+a day filled with magic, love and happiness.
+<br><br>
+Are you ready for your surprise?
+</div><button onclick="openSurprise()">
+OPEN YOUR SURPRISE ❤️
+</button><div id="surprise">
+🎀 HAPPY BIRTHDAY 🎀
+<br>
+<div class="roses">🌹🌹🌹🌹🌹</div>
+<br>
+May your life always be filled with<br>
+beautiful moments, endless laughter<br>
+and dreams that come true.
+<br><br>
+You deserve all the magic in the world. ❤️
+<br>
+✨🌷🦋🌷✨
+</div></div><script>
+
+function openSurprise() {
+    document.getElementById("surprise").style.display = "block";
+    document.querySelector("button").style.display = "none";
+}
+
+for(let i = 0; i < 65; i++) {
+    let s = document.createElement("div");
+    s.className = "sparkle";
+    s.innerHTML = "✦";
+    s.style.left = Math.random()*100 + "vw";
+    s.style.top = Math.random()*100 + "vh";
+    s.style.fontSize = Math.random()*20+8+"px";
+    s.style.animationDelay = Math.random()*3+"s";
+    document.body.appendChild(s);
+}
+
+for(let i = 0; i < 25; i++) {
+    let p = document.createElement("div");
+    p.className = "petal";
+    p.innerHTML = "🌸";
+    p.style.left = Math.random()*100+"vw";
+    p.style.animationDuration = (5+Math.random()*8)+"s";
+    p.style.animationDelay = Math.random()*8+"s";
+    document.body.appendChild(p);
+}
+
+for(let i = 0; i < 4; i++) {
+    let b = document.createElement("div");
+    b.className = "butterfly";
+    b.innerHTML = "🦋";
+    b.style.animationDelay = i*3+"s";
+    document.body.appendChild(b);
 }
 
 </script></body>
